@@ -1,0 +1,20 @@
+
+<div class="container mt-4">
+  @if(!cart.cart()?.items?.length){
+    <div class="alert alert-info">
+      Your cart is empty. <a routerLink="/">Continue shopping</a>.
+    </div>
+  }
+  @else{
+  <div class="row">
+    <div class="col-lg-8">
+        @for(item of cart.cart()?.items;track item.productId){
+                     <app-cart-item [item]="item" (deleteItemEvent)="OndeletedItem($event)"></app-cart-item>
+                }
+    </div>
+        <div class="col-lg-4">
+      <app-order-summary [items]="cart.cart()?.items??[]"></app-order-summary>
+    </div>
+  </div>
+}
+</div>

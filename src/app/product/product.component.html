@@ -1,0 +1,14 @@
+<div class="card-deck p-3">
+  <div class="card" *ngFor="let t of productList">
+    <img [src]="t.pictureUrl" class="card-img-top" alt="{{t.productName}}" style="height: 200px; object-fit: contain;">
+    <div class="card-body">
+      <h5 class="card-title">{{t.productName}}</h5>
+      <p class="card-text text-truncate-one-line">{{t.description}}</p>
+      <p class="card-text">Price: {{t.unitPrice}}</p>
+     <div class="d-flex justify-content-between align-items-center">
+        <p class="card-text mb-0"><small class="text-muted">quantity available {{t.quantityInStock}}</small></p>
+        <button type="button" class="btn btn-primary btn-lg"(click)="cartSer.addItemToCart(t)">Add To cart</button>
+      </div>
+    </div>
+  </div>
+</div>

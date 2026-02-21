@@ -1,0 +1,90 @@
+<div class="container">
+  <div class="card p-4 shadow">
+
+    <!-- Stepper Header -->
+    <div class="d-flex justify-content-between mb-4 stepper">
+      <div
+        class="step"
+        [class.active]="currentStep >= 1"
+        (click)="setStep(1)">
+        <div class="circle">1</div>
+        <span>Address</span>
+      </div>
+
+      <div
+        class="step"
+        [class.active]="currentStep >= 2"
+        (click)="setStep(2)">
+        <div class="circle">2</div>
+        <span>Shipping</span>
+      </div>
+
+      <div
+        class="step"
+        [class.active]="currentStep >= 3"
+        (click)="setStep(3)">
+        <div class="circle">3</div>
+        <span>Payment</span>
+      </div>
+
+      <div
+        class="step"
+        [class.active]="currentStep >= 4"
+        (click)="setStep(4)">
+        <div class="circle">4</div>
+        <span>Confirmation</span>
+      </div>
+    </div>
+
+  <div class="step-content">
+
+  <div [hidden]="currentStep !== 1">
+    <h5>Address</h5>
+    <div id="address-element"></div>
+
+    <div class="form-check d-flex justify-content-end mt-3 gap-1">
+  <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" [checked]="saveAddress" (change)="toggleSaveAddress($event)" style="border: 2px solid #0d6efd;">
+  <label class="form-check-label" for="flexCheckDefault">
+    Save as default address
+  </label>
+</div>
+
+  </div>
+
+  <div [hidden]="currentStep !== 2">
+    <h5>Shipping</h5>
+    <p>Select shipping method.</p>
+  </div>
+
+  <div [hidden]="currentStep !== 3">
+    <h5>Payment</h5>
+    <div id="payment-element"></div>
+  </div>
+
+  <div [hidden]="currentStep !== 4">
+    <h5>Confirmation</h5>
+    <p>Review and confirm your order.</p>
+  </div>
+
+</div>
+
+
+    <!-- Buttons -->
+    <div class="d-flex justify-content-between mt-4">
+      <button
+        class="btn btn-outline-secondary"
+        (click)="previous()"
+        [disabled]="currentStep === 1">
+        Back
+      </button>
+
+      <button
+        class="btn btn-primary"
+        (click)="next()"
+        [disabled]="currentStep === 4">
+        Next
+      </button>
+    </div>
+
+  </div>
+</div>

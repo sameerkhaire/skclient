@@ -1,0 +1,15 @@
+.card-deck {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.card {
+  flex: 1 0 30%; /* 3 cards per row roughly */
+  min-width: 250px;
+}
+.text-truncate-one-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
